@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from diffdrive.kinematics import forward, integrate_pose, odometry_from_ticks, inverse, saturate
+from diffdrive.kinematics import forward, integrate_pose, inverse, odometry_from_ticks, saturate
 
 L = 0.30  # jarak antar-roda (m)
 

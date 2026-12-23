@@ -27,8 +27,12 @@ def saturate(v_left: float, v_right: float, v_max: float) -> tuple[float, float]
         return v_left, v_right
     k = v_max / peak
     return v_left * k, v_right * k
+
+
 def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
     """Kecepatan v (m/s) dan w (rad/s) -> kecepatan roda kiri dan kanan (m/s)."""
+    if wheel_base <= 0:
+        raise ValueError("wheel_base harus lebih dari 0")
     v_left = v - w * wheel_base / 2.0
     v_right = v + w * wheel_base / 2.0
     return v_left, v_right
@@ -38,3 +42,4 @@ def odometry_from_ticks(ticks_l, ticks_r, ticks_per_rev, wheel_radius, wheel_bas
     """Tick encoder kiri/kanan -> jarak tempuh (m) dan perubahan arah (rad)."""
     meter_per_tick = 2.0 * math.pi * wheel_radius / ticks_per_rev
     return forward(ticks_l * meter_per_tick, ticks_r * meter_per_tick, wheel_base)
+

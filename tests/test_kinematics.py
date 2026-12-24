@@ -46,3 +46,10 @@ def test_odometri_putar_di_tempat():
     d, dth = odometry_from_ticks(-500, 500, 1000, 0.05, L)
     assert d == pytest.approx(0.0)
     assert dth == pytest.approx(2 * math.pi * 0.05 / L)
+
+
+def test_inverse_menolak_wheel_base_tidak_valid():
+    with pytest.raises(ValueError):
+        inverse(0.4, 0.8, 0.0)
+    with pytest.raises(ValueError):
+        inverse(0.4, 0.8, -0.3)
